@@ -54,7 +54,7 @@ export class CarForm implements OnInit{
   private router = inject(Router);
 
   //declaring input signal
-  readonly id = input<string>(); // note this is optional by default'
+  readonly id = input<string>(); // this is optional by default
   
   ngOnInit(): void {
 

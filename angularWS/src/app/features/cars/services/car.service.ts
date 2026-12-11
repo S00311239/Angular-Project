@@ -16,7 +16,8 @@ export class CarService {
       headers: {
         'x-api-key': 'blahblah'
       }
-    })  }
+    })  
+  }
 
   getCarById(id: string): Observable<Car> {
     return this.http.get<Car>(`${this.apiUrl}/${id}`, {
