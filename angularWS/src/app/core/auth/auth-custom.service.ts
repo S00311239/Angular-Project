@@ -14,7 +14,7 @@ interface AuthResponse {
 })
 export class AuthCustomService {
 
-  private readonly apiUrl = 'http://localhost:3006/api/v1/register'; // this should be read from an env variable we will leave it for now.
+  private readonly apiUrl = 'http://localhost:3000/api/v1/auth'; // this should be read from an env variable we will leave it for now.
 
   private http = inject(HttpClient);
   private router = inject(Router);
@@ -40,16 +40,15 @@ export class AuthCustomService {
 
   login(userCredentials: LoginUserDto): Observable<User> {
     return this.http
-    .post<AuthResponse>(`${this.apiUrl}/login`, userCredentials )
-    .pipe(
-      tap(res => {
-        this._token.set(res.token);
-        this._currentUser.set(res.user);
-        this.startExpiryTimer(res.token);
-      }
-    ),
-    map(res => res.user)
-    );
+      .post<AuthResponse>(`${this.apiUrl}/login`, userCredentials)
+      .pipe(
+        tap(res => {
+          this._token.set(res.token);
+          this._currentUser.set(res.user);
+          this.startExpiryTimer(res.token);
+        }),
+        map(res => res.user)
+      );
   }
 
   logout(): void {
