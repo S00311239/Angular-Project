@@ -14,8 +14,9 @@ export function friendlyMessage(error: HttpErrorResponse): string {
             return 'The item you asked for could not be found.';
         default:
             return 'Something went wrong on the server. Please try again later.';
+    }
 }
-}
+
 export const errorInterceptor: HttpInterceptorFn = (req, next) =>
     next(req).pipe(
         catchError((error: HttpErrorResponse) => {

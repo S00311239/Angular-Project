@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { LoginUserDto, RegisterUserDto, User } from '../interceptors/models/user';
 import { Router } from '@angular/router';
 import { Observable, map, tap } from 'rxjs';
+import { environment } from '../../../environments/environment.development';
 
 interface AuthResponse {
   token: string;
@@ -12,9 +13,10 @@ interface AuthResponse {
 @Injectable({
   providedIn: 'root',
 })
+
 export class AuthCustomService {
 
-  private readonly apiUrl = 'http://localhost:3000/api/v1/auth'; // this should be read from an env variable we will leave it for now.
+  private readonly apiUrl =`${environment.apiUri}/auth` // this should be read from an env variable we will leave it for now.
 
   private http = inject(HttpClient);
   private router = inject(Router);

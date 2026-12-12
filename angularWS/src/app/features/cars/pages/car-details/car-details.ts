@@ -5,10 +5,11 @@ import { LoadState, withLoadState } from '../../../../shared/load-state';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { switchMap } from 'rxjs';
 import { Router, RouterLink } from '@angular/router';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-car-details',
-  imports: [RouterLink],
+  imports: [RouterLink, MatSnackBarModule],
   templateUrl: './car-details.html',
   styleUrl: './car-details.scss',
 })
@@ -16,6 +17,7 @@ import { Router, RouterLink } from '@angular/router';
 export class CarDetails{
 
   private carService = inject(CarService);
+  private snackBar = inject(MatSnackBar);
 
   private readonly router = inject(Router);
 
@@ -42,8 +44,13 @@ export class CarDetails{
       next: () => this.router.navigate(['/cars']),
       error: (err: Error) => {
         this.deleteError.set(err.message);
+
+        this.snackBar.open(err.message, 'Dismiss', {
+          duration: 5000
+        });
+
         this.deleting.set(false);
-    }
-  });
+      }
+    });
   }
 }
