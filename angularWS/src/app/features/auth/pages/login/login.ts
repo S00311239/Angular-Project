@@ -1,6 +1,6 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { finalize } from 'rxjs';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatButtonModule } from '@angular/material/button';
@@ -16,7 +16,11 @@ import { LoginUserDto } from '../../../../core/interceptors/models/user';
   styleUrl: './login.scss'
 })
 
-export class LoginComponent {
+export class LoginComponent implements OnInit {
+
+  returnUrl: string ='';
+
+  private route = inject(ActivatedRoute);
   private fb = inject(NonNullableFormBuilder);
   private authService = inject(AuthCustomService);
   private router = inject(Router);
@@ -29,6 +33,7 @@ export class LoginComponent {
   });
 
   onSubmit(): void {
+
     if (this.loginForm.invalid) return;
     const { email, password } = this.loginForm.getRawValue();
     const userCredentials : LoginUserDto = {email, password}
@@ -37,15 +42,22 @@ export class LoginComponent {
     .login(userCredentials)
     .pipe(finalize(() => this.submitting.set(false)))
     .subscribe({
-      next: () => this.router.navigateByUrl('/'),
+      next: () => this.router.navigateByUrl(this.returnUrl),
       error: () => this.openErrorSnackBar('Incorrect email or password')
     });
   }
+
   private openErrorSnackBar(message: string): void {
+
     this.snackBar.open(message, 'Dismiss', {
       duration: 15000, // how long the snackbar stays visible (ms)
       panelClass: ['error-snackbar'] // define this class in styles.scss
     });
   }
+
+  ngOnInit(){
+    this.returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/';
+  }
+
 }
 
