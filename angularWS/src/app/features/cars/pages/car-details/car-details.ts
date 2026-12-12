@@ -6,6 +6,7 @@ import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { switchMap } from 'rxjs';
 import { Router, RouterLink } from '@angular/router';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { AuthCustomService } from '../../../../core/auth/auth-custom.service';
 
 @Component({
   selector: 'app-car-details',
@@ -15,6 +16,9 @@ import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 })
 
 export class CarDetails{
+
+  private authService = inject(AuthCustomService);
+  isAuthenicated = this.authService.isAuthenticated;
 
   private carService = inject(CarService);
   private snackBar = inject(MatSnackBar);
